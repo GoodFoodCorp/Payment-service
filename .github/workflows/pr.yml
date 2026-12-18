@@ -1,0 +1,19 @@
+name: PR check payment-service
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: GoodFoodCorp/ci-template/.github/workflows/build-deploy.yml@v1
+    with:
+      publish: false
+      app_name: "payment-service"
+      test_image: "golang:1.26"
+      test_command: "go vet ./... && go test ./..."
