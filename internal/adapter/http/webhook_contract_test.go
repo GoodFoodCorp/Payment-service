@@ -186,6 +186,6 @@ func TestContract_StripeWebhooksHold(t *testing.T) {
 // stripeSignature builds the header the way Stripe documents it.
 func stripeSignature(secret string, at time.Time, payload []byte) string {
 	mac := hmac.New(sha256.New, []byte(secret))
-	fmt.Fprintf(mac, "%s.%s", strconv.FormatInt(at.Unix(), 10), payload)
+	_, _ = fmt.Fprintf(mac, "%s.%s", strconv.FormatInt(at.Unix(), 10), payload)
 	return fmt.Sprintf("t=%d,v1=%s", at.Unix(), hex.EncodeToString(mac.Sum(nil)))
 }
