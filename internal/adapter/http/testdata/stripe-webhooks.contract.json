@@ -1,0 +1,394 @@
+{
+  "provider": "payment-service",
+  "consumer": "stripe (external caller of POST /api/payments/webhooks/stripe)",
+  "version": 1,
+  "secret": "whsec_contract",
+  "path": "/api/payments/webhooks/stripe",
+  "ids": {
+    "order": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+    "intent": "pi_known"
+  },
+  "interactions": [
+    {
+      "name": "intent succeeded",
+      "state": "the payment awaits the customer",
+      "event": {
+        "id": "evt_payment_intent_succeeded",
+        "object": "event",
+        "api_version": "2023-10-16",
+        "created": 1800000000,
+        "livemode": false,
+        "pending_webhooks": 1,
+        "request": {
+          "id": null,
+          "idempotency_key": null
+        },
+        "type": "payment_intent.succeeded",
+        "data": {
+          "object": {
+            "id": "pi_known",
+            "object": "payment_intent",
+            "amount": 2598,
+            "currency": "eur",
+            "status": "succeeded",
+            "metadata": {
+              "order_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+            }
+          }
+        }
+      },
+      "signature": "valid",
+      "expect": {
+        "status": 200,
+        "body": {
+          "received": true
+        },
+        "payment": "SUCCEEDED",
+        "published": [
+          "payment.succeeded"
+        ]
+      }
+    },
+    {
+      "name": "intent payment failed",
+      "state": "the payment awaits the customer",
+      "event": {
+        "id": "evt_payment_intent_payment_failed",
+        "object": "event",
+        "api_version": "2023-10-16",
+        "created": 1800000000,
+        "livemode": false,
+        "pending_webhooks": 1,
+        "request": {
+          "id": null,
+          "idempotency_key": null
+        },
+        "type": "payment_intent.payment_failed",
+        "data": {
+          "object": {
+            "id": "pi_known",
+            "object": "payment_intent",
+            "amount": 2598,
+            "currency": "eur",
+            "status": "requires_payment_method",
+            "metadata": {
+              "order_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+            }
+          }
+        }
+      },
+      "signature": "valid",
+      "expect": {
+        "status": 200,
+        "body": {
+          "received": true
+        },
+        "payment": "FAILED",
+        "published": [
+          "payment.failed"
+        ]
+      }
+    },
+    {
+      "name": "intent canceled",
+      "state": "the payment awaits the customer",
+      "event": {
+        "id": "evt_payment_intent_canceled",
+        "object": "event",
+        "api_version": "2023-10-16",
+        "created": 1800000000,
+        "livemode": false,
+        "pending_webhooks": 1,
+        "request": {
+          "id": null,
+          "idempotency_key": null
+        },
+        "type": "payment_intent.canceled",
+        "data": {
+          "object": {
+            "id": "pi_known",
+            "object": "payment_intent",
+            "amount": 2598,
+            "currency": "eur",
+            "status": "canceled",
+            "metadata": {
+              "order_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+            }
+          }
+        }
+      },
+      "signature": "valid",
+      "expect": {
+        "status": 200,
+        "body": {
+          "received": true
+        },
+        "payment": "CANCELED",
+        "published": []
+      }
+    },
+    {
+      "name": "charge refunded",
+      "state": "the payment succeeded",
+      "event": {
+        "id": "evt_charge_refunded",
+        "object": "event",
+        "api_version": "2023-10-16",
+        "created": 1800000000,
+        "livemode": false,
+        "pending_webhooks": 1,
+        "type": "charge.refunded",
+        "data": {
+          "object": {
+            "id": "ch_1",
+            "object": "charge",
+            "amount": 2598,
+            "amount_refunded": 2598,
+            "currency": "eur",
+            "payment_intent": "pi_known",
+            "refunded": true
+          }
+        }
+      },
+      "signature": "valid",
+      "expect": {
+        "status": 200,
+        "body": {
+          "received": true
+        },
+        "payment": "REFUNDED",
+        "published": [
+          "payment.refunded"
+        ]
+      }
+    },
+    {
+      "name": "intent succeeded delivered twice",
+      "state": "the payment succeeded",
+      "event": {
+        "id": "evt_payment_intent_succeeded",
+        "object": "event",
+        "api_version": "2023-10-16",
+        "created": 1800000000,
+        "livemode": false,
+        "pending_webhooks": 1,
+        "request": {
+          "id": null,
+          "idempotency_key": null
+        },
+        "type": "payment_intent.succeeded",
+        "data": {
+          "object": {
+            "id": "pi_known",
+            "object": "payment_intent",
+            "amount": 2598,
+            "currency": "eur",
+            "status": "succeeded",
+            "metadata": {
+              "order_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+            }
+          }
+        }
+      },
+      "signature": "valid",
+      "expect": {
+        "status": 200,
+        "body": {
+          "received": true
+        },
+        "payment": "SUCCEEDED",
+        "published": []
+      }
+    },
+    {
+      "name": "event of another platform",
+      "state": "no payment has this intent",
+      "event": {
+        "id": "evt_payment_intent_succeeded",
+        "object": "event",
+        "api_version": "2023-10-16",
+        "created": 1800000000,
+        "livemode": false,
+        "pending_webhooks": 1,
+        "request": {
+          "id": null,
+          "idempotency_key": null
+        },
+        "type": "payment_intent.succeeded",
+        "data": {
+          "object": {
+            "id": "pi_other",
+            "object": "payment_intent",
+            "amount": 2598,
+            "currency": "eur",
+            "status": "succeeded",
+            "metadata": {
+              "order_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+            }
+          }
+        }
+      },
+      "signature": "valid",
+      "expect": {
+        "status": 200,
+        "body": {
+          "received": true
+        },
+        "payment": null,
+        "published": []
+      }
+    },
+    {
+      "name": "event type nobody listens to",
+      "state": "the payment awaits the customer",
+      "event": {
+        "id": "evt_customer_created",
+        "object": "event",
+        "api_version": "2023-10-16",
+        "created": 1800000000,
+        "livemode": false,
+        "pending_webhooks": 1,
+        "request": {
+          "id": null,
+          "idempotency_key": null
+        },
+        "type": "customer.created",
+        "data": {
+          "object": {
+            "id": "pi_known",
+            "object": "payment_intent",
+            "amount": 2598,
+            "currency": "eur",
+            "status": "succeeded",
+            "metadata": {
+              "order_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+            }
+          }
+        }
+      },
+      "signature": "valid",
+      "expect": {
+        "status": 200,
+        "body": {
+          "received": true
+        },
+        "payment": "PENDING",
+        "published": []
+      }
+    },
+    {
+      "name": "wrong signature",
+      "state": "the payment awaits the customer",
+      "event": {
+        "id": "evt_payment_intent_succeeded",
+        "object": "event",
+        "api_version": "2023-10-16",
+        "created": 1800000000,
+        "livemode": false,
+        "pending_webhooks": 1,
+        "request": {
+          "id": null,
+          "idempotency_key": null
+        },
+        "type": "payment_intent.succeeded",
+        "data": {
+          "object": {
+            "id": "pi_known",
+            "object": "payment_intent",
+            "amount": 2598,
+            "currency": "eur",
+            "status": "succeeded",
+            "metadata": {
+              "order_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+            }
+          }
+        }
+      },
+      "signature": "invalid",
+      "expect": {
+        "status": 400,
+        "body": {
+          "error": "invalid signature"
+        },
+        "payment": "PENDING",
+        "published": []
+      }
+    },
+    {
+      "name": "missing signature",
+      "state": "the payment awaits the customer",
+      "event": {
+        "id": "evt_payment_intent_succeeded",
+        "object": "event",
+        "api_version": "2023-10-16",
+        "created": 1800000000,
+        "livemode": false,
+        "pending_webhooks": 1,
+        "request": {
+          "id": null,
+          "idempotency_key": null
+        },
+        "type": "payment_intent.succeeded",
+        "data": {
+          "object": {
+            "id": "pi_known",
+            "object": "payment_intent",
+            "amount": 2598,
+            "currency": "eur",
+            "status": "succeeded",
+            "metadata": {
+              "order_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+            }
+          }
+        }
+      },
+      "signature": "missing",
+      "expect": {
+        "status": 400,
+        "body": {
+          "error": "invalid signature"
+        },
+        "payment": "PENDING",
+        "published": []
+      }
+    },
+    {
+      "name": "replayed old event",
+      "state": "the payment awaits the customer",
+      "event": {
+        "id": "evt_payment_intent_succeeded",
+        "object": "event",
+        "api_version": "2023-10-16",
+        "created": 1800000000,
+        "livemode": false,
+        "pending_webhooks": 1,
+        "request": {
+          "id": null,
+          "idempotency_key": null
+        },
+        "type": "payment_intent.succeeded",
+        "data": {
+          "object": {
+            "id": "pi_known",
+            "object": "payment_intent",
+            "amount": 2598,
+            "currency": "eur",
+            "status": "succeeded",
+            "metadata": {
+              "order_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+            }
+          }
+        }
+      },
+      "signature": "stale",
+      "expect": {
+        "status": 400,
+        "body": {
+          "error": "invalid signature"
+        },
+        "payment": "PENDING",
+        "published": []
+      }
+    }
+  ]
+}
