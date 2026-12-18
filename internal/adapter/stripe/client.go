@@ -213,7 +213,7 @@ func (c *Client) do(ctx context.Context, method, path string, form url.Values, i
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode < 200 || resp.StatusCode > 299 {
 		failure := &statusError{Status: resp.StatusCode}
