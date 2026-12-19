@@ -30,10 +30,12 @@ func main() {
 		log.Fatal().Err(err).Msg("invalid configuration")
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+	ctx := context.Background()
+
+	connectCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
 	defer cancel()
 
-	pool, err := connectWithRetry(ctx, log, cfg.DatabaseURL)
+	pool, err := connectWithRetry(connectCtx, log, cfg.DatabaseURL)
 	if err != nil {
 		log.Fatal().Err(err).Msg("database unreachable")
 	}
@@ -74,7 +76,7 @@ func main() {
 		},
 	)
 
-	runCtx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	runCtx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
 	if cfg.RabbitMQURL != "" {
